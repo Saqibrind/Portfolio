@@ -1,0 +1,240 @@
+.projects-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.projects-modal.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.projects-content {
+  background: white;
+  border-radius: 20px;
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  transform: scale(0.9) translateY(50px);
+  transition: all 0.3s ease;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.projects-modal.visible .projects-content {
+  transform: scale(1) translateY(0);
+}
+
+.projects-modal.dark .projects-content {
+  background: #1a1a2e;
+  color: #f0f0f0;
+}
+
+.close-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: transparent;
+  border: none;
+  font-size: 2.5rem;
+  color: #666;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  z-index: 10;
+  line-height: 1;
+}
+
+.projects-modal.dark .close-btn {
+  color: #f0f0f0;
+}
+
+.close-btn:hover {
+  background: rgba(102, 126, 234, 0.1);
+  color: #667eea;
+  transform: rotate(90deg);
+}
+
+.projects-header {
+  padding: 3rem 2.5rem 2rem;
+  text-align: center;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.projects-modal.dark .projects-header {
+  border-bottom-color: #2a2a3e;
+}
+
+.project-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.projects-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.projects-modal.dark .projects-title {
+  color: #f0f0f0;
+}
+
+.projects-subtitle {
+  color: #666;
+  font-size: 1rem;
+}
+
+.projects-modal.dark .projects-subtitle {
+  color: #b0b0b0;
+}
+
+.projects-list {
+  padding: 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.project-item {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border-left: 4px solid #667eea;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateX(-20px);
+  animation: slideIn 0.5s ease forwards;
+}
+
+.projects-modal.dark .project-item {
+  background: #2a2a3e;
+}
+
+.project-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.project-info {
+  margin-bottom: 1rem;
+}
+
+.project-item-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.projects-modal.dark .project-item-title {
+  color: #f0f0f0;
+}
+
+.project-item-description {
+  color: #666;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.projects-modal.dark .project-item-description {
+  color: #b0b0b0;
+}
+
+.project-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.project-link {
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.project-link.live {
+  background: #667eea;
+  color: white;
+}
+
+.project-link.live:hover {
+  background: #5568d3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.project-link.github {
+  background: #333;
+  color: white;
+}
+
+.projects-modal.dark .project-link.github {
+  background: #444;
+}
+
+.project-link.github:hover {
+  background: #222;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 768px) {
+  .projects-content {
+    max-height: 95vh;
+  }
+
+  .projects-header {
+    padding: 2rem 1.5rem 1.5rem;
+  }
+
+  .projects-list {
+    padding: 1.5rem;
+  }
+
+  .project-item {
+    padding: 1.25rem;
+  }
+
+  .project-links {
+    flex-direction: column;
+  }
+
+  .project-link {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
